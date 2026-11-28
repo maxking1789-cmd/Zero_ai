@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>Zero AI — اكتشف عالمك القادم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Zero AI">
+        <span class="brand-mark">Z<span>.</span></span>
+        <span><b>ZERO</b><small>DISCOVERY AI</small></span>
+      </a>
+      <button class="new-chat" id="newSearch"><span>＋</span> بحث جديد</button>
+      <div class="side-label">مساحة العمل</div>
+      <button class="nav-item active" data-view="discover"><span>✧</span> اكتشف عملاً</button>
+      <button class="nav-item" data-view="history"><span>◷</span> سجل البحث</button>
+      <button class="nav-item" data-view="favorites"><span>♡</span> مكتبتي</button>
+      <div class="side-label recent-label">عملياتك الأخيرة</div>
+      <div id="recentList" class="recent-list"><p class="empty-small">لا توجد عمليات بحث بعد</p></div>
+      <div class="sidebar-bottom">
+        <div class="credit-card">
+          <div class="credit-top"><span>رصيدك</span><span class="credit-icon">✦</span></div>
+          <div class="credit-number"><strong id="sideCredits">5</strong><small id="creditUnit">كريدت متاح</small></div>
+          <div class="credit-track"><i id="creditBar"></i></div>
+          <button class="earn-link" id="earnFromSide">＋ احصل على كريدت إضافي</button>
+        </div>
+        <button class="profile-mini" id="profileButton">
+          <span class="avatar" id="avatarLetter">ز</span>
+          <span class="profile-text"><b id="profileName">زائر</b><small id="profileEmail">سجّل الدخول للبدء</small></span>
+          <span class="dots">•••</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span>ZERO AI</span><i>/</i><b id="pageLabel">اكتشف عملاً</b></div>
+        <div class="top-actions">
+          <button class="credit-pill" id="topCredits"><span>✦</span><b id="topCreditNumber">5</b><small>كريدت</small></button>
+          <button class="login-top" id="loginTop">تسجيل الدخول</button>
+        </div>
+      </header>
+
+      <section class="view active" id="discoverView">
+        <div class="hero">
+          <div class="hero-badge"><span class="pulse"></span> مساعدك الذكي لعالم القصص</div>
+          <h1>القصة اللي في <span>خيالك</span>…<br>هنلاقيها لك.</h1>
+          <p class="hero-sub">اوصف البطل، قوته، العالم أو الأحداث اللي بتدور عليها.<br>وسيّب البحث الذكي يكتشف لك أعمالًا تستحق المشاهدة.</p>
+          <div class="search-panel">
+            <div class="search-panel-top"><span class="sparkle">✧</span><span>اكتب وصف العمل اللي نفسك تلاقيه</span><span class="live-tag">بحث ذكي</span></div>
+            <textarea id="promptInput" maxlength="1200" placeholder="مثلاً: عايز مانهوا البطل فيها قوي من البداية، والشياطين والتنانين بتخاف منه، وتكون أقل من 300 فصل..."></textarea>
+            <div class="search-panel-bottom">
+              <div class="search-hint"><span>↵</span> اكتب وصفك بالتفصيل</div>
+              <button class="search-button" id="searchButton">ابدأ الاكتشاف <span>✦</span></button>
+            </div>
+          </div>
+          <div class="prompt-examples">
+            <span>جرّب تبحث عن:</span>
+            <button class="example-chip">بطل قوي من أول فصل</button>
+            <button class="example-chip">قوة التحكم في الظلال</button>
+            <button class="example-chip">أنمي بعالم سحري مظلم</button>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">ابدأ من هنا</span><h2>إلهام لبحثك القادم</h2></div>
+          <span class="section-note">أفكار تساعدك توصف اللي بتحبه</span>
+        </div>
+        <div class="inspiration-grid">
+          <button class="inspiration-card card-purple" data-prompt="عايز مانهوا بطلها قوي جدًا من البداية، واثق من نفسه والكل بيهابه."><span class="inspiration-icon">⚔</span><b>أبطال لا يُهزمون</b><small>قوة وهيبة من أول فصل</small><span class="card-arrow">↙</span></button>
+          <button class="inspiration-card card-blue" data-prompt="عايز قصة فيها نظام مستويات ومهام وتطوير قدرات البطل بشكل مستمر."><span class="inspiration-icon">⌘</span><b>أنظمة وتطوير قدرات</b><small>مستويات ومهام ومكافآت</small><span class="card-arrow">↙</span></button>
+          <button class="inspiration-card card-orange" data-prompt="رشح لي أنمي أو مانهوا بعالم شياطين وتنانين ومعارك ملحمية."><span class="inspiration-icon">♜</span><b>عوالم الفانتازيا</b><small>شياطين وتنانين ومعارك</small><span class="card-arrow">↙</span></button>
+          <button class="inspiration-card card-green" data-prompt="عايز أعمال فيها بطل عنده قدرة نادرة تشبه امتصاص قوى خصومه."><span class="inspiration-icon">◈</span><b>قدرات غير عادية</b><small>قوى وأفكار مختلفة</small><span class="card-arrow">↙</span></button>
+        </div>
+        <div class="bottom-note"><span>✦</span> Zero AI يفهم وصفك، ويبحث عن أقرب الأعمال إليه — حتى لو مش عارف اسمها.</div>
+      </section>
+
+      <section class="view" id="resultsView">
+        <div class="results-head"><div><span class="eyebrow">نتائج الاكتشاف</span><h1>لقينا لك احتمالات مميزة</h1><p id="resultQuery"></p></div><button class="outline-button" id="backDiscover">＋ بحث جديد</button></div>
+        <div class="results-status"><span class="status-dot"></span><span id="resultStatus">نتائج تجريبية للواجهة — البحث المباشر سيتصل بالويب لاحقًا</span></div>
+        <div class="result-grid" id="resultGrid"></div>
+        <p class="disclaimer">هذه بيانات توضيحية لتجربة التصميم وليست نتائج بحث مباشرة أو معلومات تم التحقق منها.</p>
+      </section>
+
+      <section class="view" id="historyView">
+        <div class="page-intro"><span class="eyebrow">رحلتك مع Zero</span><h1>سجل البحث</h1><p>ارجع بسهولة للأوصاف اللي بحثت عنها قبل كده.</p></div>
+        <div class="history-list" id="historyList"><div class="empty-state">لسه مفيش عمليات بحث. ابدأ أول اكتشاف ليك!</div></div>
+      </section>
+
+      <section class="view" id="favoritesView">
+        <div class="page-intro"><span class="eyebrow">مجموعتك الخاصة</span><h1>مكتبتي</h1><p>الأعمال اللي حفظتها عشان ترجع لها بعدين.</p></div>
+        <div class="favorites-list" id="favoritesList"><div class="empty-state">مكتبتك لسه فاضية. احفظ الأعمال اللي تعجبك من نتائج البحث.</div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal auth-modal">
+      <button class="modal-close" data-close="authModal">×</button>
+      <div class="modal-logo">Z<span>.</span></div>
+      <span class="eyebrow">أهلاً بك في عالم Zero</span>
+      <h2 id="authTitle">سجّل دخولك واكتشف</h2>
+      <p class="modal-desc">أنشئ حسابك عشان تحفظ بحثك وتستخدم رصيد الكريدت.</p>
+      <div class="auth-tabs"><button class="selected" data-auth="login">تسجيل الدخول</button><button data-auth="register">إنشاء حساب</button></div>
+      <button class="google-button" id="googleSignIn" type="button"><span class="google-g">G</span> المتابعة باستخدام Google</button>
+      <div class="auth-divider"><span>أو بالبريد الإلكتروني</span></div>
+      <form id="authForm">
+        <label>البريد الإلكتروني<input type="email" id="authEmail" placeholder="name@example.com" required></label>
+        <label>كلمة المرور<input type="password" id="authPassword" placeholder="••••••••" minlength="6" required></label>
+        <button class="primary-button full-button" type="submit" id="authSubmit">دخول إلى حسابي <span>←</span></button>
+      </form>
+      <p class="auth-message" id="authMessage">نسخة تجريبية: تسجيل الدخول محفوظ محليًا على هذا الجهاز فقط.</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="earnModal">
+    <div class="modal earn-modal">
+      <button class="modal-close" data-close="earnModal">×</button>
+      <div class="earn-illustration">▶</div>
+      <span class="eyebrow">مكافآت Zero</span>
+      <h2>زوّد رصيدك بكريدت إضافي</h2>
+      <p class="modal-desc">في النسخة النهائية تقدر تكسب كريدت بمشاهدة إعلان مكافأة كامل.</p>
+      <div class="reward-row"><span>مشاهدة إعلان مكافأة</span><b>+2 ✦</b></div>
+      <button class="primary-button full-button" id="rewardButton">تجربة إضافة مكافأة <span>✦</span></button>
+      <p class="auth-message">زر تجريبي فقط حاليًا؛ لن يتم عرض إعلان حقيقي قبل ربط مزود الإعلانات والتحقق من المشاهدة على السيرفر.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <!-- Firebase compat SDK: ضع إعدادات مشروع Zero AI في app.js لتفعيل Google Sign-In -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
